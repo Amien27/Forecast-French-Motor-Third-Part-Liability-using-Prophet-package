@@ -33,7 +33,7 @@ Removing yearly seasonality produced a simpler model with substantially better o
 
 ![Forecast without seasonality](forecast_no_seasonality.png)
 
-Full cross-validation metrics are available in [cv_results_with_seasonality.csv`](cv_results_with_seasonality.csv) and [cv_results_without_seasonality.csv`](outputs/cv_results_without_seasonality.csv).
+Full cross-validation metrics are available in [`cv_results_with_seasonality.csv`](cv_results_with_seasonality.csv) and [`cv_results_without_seasonality.csv`](cv_results_without_seasonality.csv).
 
 **Takeaway:** This exercise demonstrates that a visually compelling "seasonal pattern" is not sufficient evidence of real structure — out-of-sample validation is essential before trusting a forecasting model's assumptions, a principle directly applicable to actuarial trend and reserving analysis.
 
