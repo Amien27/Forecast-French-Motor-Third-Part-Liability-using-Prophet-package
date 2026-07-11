@@ -23,17 +23,17 @@ Source: `freMTPL2freq` — a widely used French Motor Third-Party Liability data
 
 The default model's yearly seasonality component showed an implausibly complex wave pattern given random policy dates:
 
-![Seasonality Components](outputs/seasonality_components.png)
+![Seasonality Components](seasonality_components.png)
 
 Cross-validation confirmed this was overfitting to noise — the model with seasonality showed poor interval coverage (~0%, vs. the expected 80%) and highly inconsistent error (MAPE ranging 3%–50% across horizons):
 
-![Forecast with seasonality](outputs/forecast_plot.png)
+![Forecast with seasonality](forecast_plot.png)
 
 Removing yearly seasonality produced a simpler model with substantially better out-of-sample performance (MAPE mostly under 8%, improved coverage):
 
-![Forecast without seasonality](outputs/forecast_no_seasonality.png)
+![Forecast without seasonality](forecast_no_seasonality.png)
 
-Full cross-validation metrics are available in [`outputs/cv_results_with_seasonality.csv`](outputs/cv_results_with_seasonality.csv) and [`outputs/cv_results_without_seasonality.csv`](outputs/cv_results_without_seasonality.csv).
+Full cross-validation metrics are available in [cv_results_with_seasonality.csv`](cv_results_with_seasonality.csv) and [cv_results_without_seasonality.csv`](outputs/cv_results_without_seasonality.csv).
 
 **Takeaway:** This exercise demonstrates that a visually compelling "seasonal pattern" is not sufficient evidence of real structure — out-of-sample validation is essential before trusting a forecasting model's assumptions, a principle directly applicable to actuarial trend and reserving analysis.
 
