@@ -1,0 +1,29 @@
+
+Call:
+glm.nb(formula = ClaimNb ~ VehPower + VehAge + DrivAge + BonusMalus + 
+    offset(log(Exposure)), data = sample_data, init.theta = 0.8417466463, 
+    link = log)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -4.5084739  0.1195777 -37.703  < 2e-16 ***
+VehPower     0.0277587  0.0081522   3.405 0.000662 ***
+VehAge      -0.0124038  0.0030223  -4.104 4.06e-05 ***
+DrivAge      0.0045984  0.0012507   3.677 0.000236 ***
+BonusMalus   0.0266061  0.0009658  27.548  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for Negative Binomial(0.8417) family taken to be 1)
+
+    Null deviance: 21971  on 99999  degrees of freedom
+Residual deviance: 21226  on 99995  degrees of freedom
+AIC: 32176
+
+Number of Fisher Scoring iterations: 1
+
+
+              Theta:  0.842 
+          Std. Err.:  0.103 
+
+ 2 x log-likelihood:  -32163.734 

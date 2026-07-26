@@ -1,0 +1,39 @@
+
+Call:
+glm(formula = ClaimNb ~ VehPower + VehAge + DrivAge + BonusMalus + 
+    VehBrand + Area + offset(log(Exposure)), family = poisson(link = "log"), 
+    data = sample_data)
+
+Coefficients:
+             Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -4.426194   0.390854 -11.324  < 2e-16 ***
+VehPower     0.018028   0.026793   0.673 0.501043    
+VehAge      -0.019075   0.010250  -1.861 0.062743 .  
+DrivAge      0.005116   0.003833   1.335 0.181988    
+BonusMalus   0.023926   0.002788   8.581  < 2e-16 ***
+VehBrandB10 -0.167440   0.338688  -0.494 0.621040    
+VehBrandB11  0.331163   0.287793   1.151 0.249856    
+VehBrandB12 -0.635364   0.178647  -3.557 0.000376 ***
+VehBrandB13  0.143983   0.348628   0.413 0.679608    
+VehBrandB14  0.310722   0.509662   0.610 0.542084    
+VehBrandB2  -0.096894   0.137855  -0.703 0.482141    
+VehBrandB3  -0.093147   0.192701  -0.483 0.628827    
+VehBrandB4  -0.076030   0.260819  -0.292 0.770664    
+VehBrandB5  -0.097391   0.233001  -0.418 0.675957    
+VehBrandB6  -0.020548   0.233149  -0.088 0.929771    
+AreaB       -0.056934   0.230820  -0.247 0.805172    
+AreaC        0.220591   0.175673   1.256 0.209228    
+AreaD        0.475561   0.174844   2.720 0.006530 ** 
+AreaE        0.647479   0.176986   3.658 0.000254 ***
+AreaF        0.210613   0.385828   0.546 0.585154    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 2583.4  on 9999  degrees of freedom
+Residual deviance: 2468.6  on 9980  degrees of freedom
+AIC: 3277
+
+Number of Fisher Scoring iterations: 6
+
