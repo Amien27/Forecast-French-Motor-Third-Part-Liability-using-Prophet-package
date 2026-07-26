@@ -38,3 +38,32 @@ Full cross-validation metrics are available in [`cv_results_with_seasonality.csv
 **Takeaway:** This exercise demonstrates that a visually compelling "seasonal pattern" is not sufficient evidence of real structure — out-of-sample validation is essential before trusting a forecasting model's assumptions, a principle directly applicable to actuarial trend and reserving analysis.
 
 ## Repository Structure
+
+
+
+
+## GLM Frequency Model (Ratemaking Analysis)
+
+To complement the time-series exercise, a Poisson/Negative Binomial GLM was fit on the original `freMTPL2freq` policy-level data (100,000-row sample due to compute constraints) to model claims frequency as a function of real policyholder and vehicle characteristics — directly relevant to actuarial ratemaking.
+
+**Predictors:** Vehicle power, vehicle age, driver age, Bonus-Malus score, with exposure as an offset.
+
+![Claim Frequency by Driver Age](claim_freq_by_age.png)
+
+![Claim Frequency by Bonus-Malus](claim_freq_by_bonusmalus.png)
+
+A Poisson GLM showed significant overdispersion (dispersion ≈ 1.96). A Negative Binomial GLM was fit as a correction, yielding a better fit (AIC 32176 vs. 32303, θ = 0.842). Coefficient estimates were consistent and statistically significant across both models:
+
+| Predictor | Effect on Claim Frequency |
+|---|---|
+| Vehicle Power ↑ | Frequency increases (~2.8% per unit) |
+| Vehicle Age ↑ | Frequency decreases (~1.2% per year) |
+| Driver Age ↑ | Frequency increases slightly (~0.5% per year) — note: modeled linearly, though true relationship is likely U-shaped |
+| Bonus-Malus Score ↑ | Frequency increases (~2.7% per point) — consistent with worse driving history predicting more claims |
+
+Full model outputs: [`glm_nb_summary.txt`](glm_nb_summary.txt), [`glm_model_comparison.csv`](glm_model_comparison.csv)
+
+
+
+
+
